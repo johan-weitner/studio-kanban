@@ -29,6 +29,12 @@ export function TaskCard({ task }: TaskCardProps) {
   const completedCount = subtasks.filter((s) => s.completed).length
   const totalCount = subtasks.length
 
+  // Array.from counts code points, so the cut never splits an emoji in half
+  const description = Array.from(task.description?.trim() ?? '')
+  const tooltip = description.length > 300
+    ? `${description.slice(0, 300).join('')}…`
+    : description.join('') || undefined
+
   const handleClick = () => {
     if (!isDragging) {
       openTaskDetail(task.id)
@@ -50,6 +56,7 @@ export function TaskCard({ task }: TaskCardProps) {
       {...attributes}
       {...listeners}
       onClick={handleClick}
+      title={tooltip}
     >
       <div className={styles.header}>
         <Term className={styles.title}>{task.title}</Term>
